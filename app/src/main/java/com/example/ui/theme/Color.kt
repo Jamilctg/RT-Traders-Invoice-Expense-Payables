@@ -1,0 +1,52 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// RT Traders Brand Palette (matching HTML app & provided metallic RT logo)
+val BrandBlue = Color(0xFF1677DF)
+val BrandBlueDark = Color(0xFF0F5AB0)
+val BrandBlueLight = Color(0xFF3B93F0)
+val BrandNavy = Color(0xFF101D36)
+val BrandNavyDeep = Color(0xFF0F172A)
+
+val AccentCyan = Color(0xFF0EA5A4)
+val AccentTealDark = Color(0xFF0F766E)
+val AccentGreen = Color(0xFF16A34A)
+val AccentGreenBright = Color(0xFF22C55E)
+val AccentRed = Color(0xFFDC2626)
+val AccentRedDark = Color(0xFFB91C1C)
+val AccentAmber = Color(0xFFD97706)
+val AccentAmberDark = Color(0xFFB45309)
+
+// Light Surface Tokens
+val LightBackground = Color(0xFFF0F4F9)
+val LightCard = Color(0xFFFFFFFF)
+val LightSoft = Color(0xFFF1F5F9)
+val LightLine = Color(0xFFE2E8F0)
+val LightText = Color(0xFF18243A)
+val LightMuted = Color(0xFF64748B)
+val LightDangerBg = Color(0xFFFEE2E2)
+val LightDangerBorder = Color(0xFFFECACA)
+val LightOrderBadgeBg = Color(0xFFDBEAFE)
+val LightOrderBadgeText = Color(0xFF1D4ED8)
+val LightShopBadgeBg = Color(0xFFCCFBF1)
+val LightShopBadgeText = Color(0xFF0F766E)
+val LightSuccessBg = Color(0xFFDCFCE7)
+val LightSuccessText = Color(0xFF166534)
+
+// Dark Surface Tokens
+val DarkBackground = Color(0xFF0B1220)
+val DarkCard = Color(0xFF131F35)
+val DarkSoft = Color(0xFF1B2942)
+val DarkLine = Color(0xFF24344D)
+val DarkText = Color(0xFFF1F5F9)
+val DarkMuted = Color(0xFF94A3B8)
+val DarkDangerBg = Color(0xFF3F1515)
+val DarkDangerBorder = Color(0xFF5C2020)
+val DarkDangerText = Color(0xFFFCA5A5)
+val DarkOrderBadgeBg = Color(0xFF1E3A5F)
+val DarkOrderBadgeText = Color(0xFF93C5FD)
+val DarkShopBadgeBg = Color(0xFF134E4A)
+val DarkShopBadgeText = Color(0xFF5EEAD4)
+val DarkSuccessBg = Color(0xFF14532D)
+val DarkSuccessText = Color(0xFF86EFAC)

@@ -1,0 +1,6 @@
+{
+  "name": "RT Traders",
+  "description": "Offline Invoice, Expense, Courier & Payables Manager for RT Traders with custom logo branding, PDF/print memos, WhatsApp sharing, and safe JSON backup & restore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

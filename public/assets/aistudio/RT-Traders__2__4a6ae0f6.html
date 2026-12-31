@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d36">
+<title>RT Traders — Invoice, Expense & Payables</title>
+<style>
+:root{--blue:#1677df;--blue-dark:#0f5ab0;--cyan:#0ea5a4;--green:#16a34a;--red:#dc2626;--amber:#d97706;--bg:#f0f4f9;--card:#ffffffeb;--text:#18243a;--muted:#64748b;--line:#e2e8f0;--soft:#f1f5f9;--shadow:0 4px 16px rgba(15,23,42,.06)}
+body.dark{--bg:#0b1220;--card:#131f35e6;--text:#f1f5f9;--muted:#94a3b8;--line:#24344d;--soft:#1b2942;--shadow:0 4px 16px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{color:var(--text);font-family:"Noto Sans Bengali","Hind Siliguri","SolaimanLipi",system-ui,-apple-system,Arial,sans-serif;background-color:var(--bg);background-image:radial-gradient(circle at 12% 10%,rgba(22,119,223,.12),transparent 36%),radial-gradient(circle at 88% 18%,rgba(14,165,164,.12),transparent 34%),radial-gradient(rgba(100,116,139,.18) 1px,transparent 1px);background-size:100% 100%,100% 100%,22px 22px;padding-bottom:78px;transition:background-color .25s,color .25s}
+body.dark{background-image:radial-gradient(circle at 12% 10%,rgba(22,119,223,.22),transparent 38%),radial-gradient(circle at 88% 18%,rgba(14,165,164,.18),transparent 36%),radial-gradient(rgba(148,163,184,.14) 1px,transparent 1px);background-size:100% 100%,100% 100%,22px 22px}
+header{background:linear-gradient(135deg,#0f172a,#101d36 55%,#1677df);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(15,23,42,.22)}
+.head-inner{max-width:780px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:19px;font-weight:800;letter-spacing:.3px}
+header small{display:block;color:#cbd5e1;font-size:11px;margin-top:2px}
+.theme-btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer}
+main{max-width:780px;margin:auto;padding:14px}
+.hidden{display:none!important}
+.panel{background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+h2{font-size:17px;margin:0 0 12px}
+h3{font-size:14px;margin:12px 0 8px}
+label{display:block;font-size:12px;color:var(--muted);margin:9px 0 4px;font-weight:600}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;background:var(--bg);color:var(--text);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,223,.14)}
+textarea{min-height:66px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1;min-width:0}
+.item{border:1px solid var(--line);background:var(--soft);padding:10px;border-radius:12px;margin:9px 0}
+.item .row{align-items:end}
+button{font:inherit;cursor:pointer}
+.action{border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-weight:700;background:var(--soft);color:var(--text);transition:transform .08s,opacity .15s}
+.action:active{transform:scale(.98)}
+.primary{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;border-color:transparent}
+.whatsapp{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border-color:transparent}
+.danger{background:#fee2e2!important;color:#b91c1c!important;border-color:#fecaca!important}
+body.dark .danger{background:#3f1515!important;color:#fca5a5!important;border-color:#5c2020!important}
+.small{font-size:12px;color:var(--muted)}
+.total{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+.total div{display:flex;justify-content:space-between;margin:6px 0;font-size:14px}
+.total .grand{border-top:1px dashed var(--line);padding-top:9px;margin-top:9px;font-size:17px;font-weight:800;color:var(--blue)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1;min-width:120px}
+.dash-greeting h2{font-size:21px;margin:2px 0 3px;font-weight:800}
+.dash-greeting p{margin:0 0 14px;font-size:12px;color:var(--muted)}
+.dash-sec-title{font-size:11px;font-weight:800;letter-spacing:.7px;color:var(--muted);margin:14px 0 8px}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:flex-start;box-shadow:var(--shadow)}
+.kpi-label,.kpi-sub{font-size:11px;color:var(--muted)}
+.kpi-label{font-weight:600}
+.kpi-val{font-size:19px;font-weight:800;margin:4px 0}
+.kpi-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px}
+.kpi-card.blue .kpi-val{color:var(--blue)}
+.kpi-card.blue .kpi-icon{background:rgba(22,119,223,.12)}
+.kpi-card.red .kpi-val{color:var(--red)}
+.kpi-card.red .kpi-icon{background:rgba(220,38,38,.12)}
+.kpi-card.green .kpi-val{color:var(--green)}
+.kpi-card.green .kpi-icon{background:rgba(22,163,74,.12)}
+.kpi-card.amber .kpi-val{color:var(--amber)}
+.kpi-card.amber .kpi-icon{background:rgba(217,119,6,.12)}
+.channel-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:var(--shadow)}
+.channel-top{display:flex;justify-content:space-between;gap:10px;font-size:12px}
+.channel-top span{display:block;color:var(--muted);font-size:11px}
+.channel-top strong{display:block;font-size:16px;margin:2px 0;color:var(--blue)}
+.channel-bar{height:9px;border-radius:99px;background:var(--soft);overflow:hidden;display:flex;margin:10px 0 6px}
+.bar-order{background:var(--blue);height:100%}
+.bar-shop{background:var(--cyan);height:100%}
+.channel-pct{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted)}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.q-btn{border:0;border-radius:13px;padding:12px 6px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-weight:700;font-size:12px;box-shadow:var(--shadow)}
+.q-btn small{font-size:9px;opacity:.85;font-weight:500}
+.q-ic{font-size:18px}
+.q-btn.c1{background:linear-gradient(135deg,#1e3a8a,#2563eb)}
+.q-btn.c2{background:linear-gradient(135deg,#0284c7,#0ea5e9)}
+.q-btn.c3{background:linear-gradient(135deg,#1e293b,#334155)}
+.q-btn.c4{background:linear-gradient(135deg,#0f766e,#14b8a6)}
+.q-btn.c5{background:linear-gradient(135deg,#b45309,#d97706)}
+.recent-tabs{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:4px;gap:4px;margin-bottom:10px}
+.recent-tabs button{flex:1;border:0;border-radius:8px;padding:9px;font-size:12px;font-weight:700;background:transparent;color:var(--muted)}
+.recent-tabs button.active{background:var(--card);color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.recent-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.recent-item strong{display:block;font-size:13px}
+.recent-item span{font-size:11px;color:var(--muted)}
+.recent-item .recent-badge{font-size:10px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.recent-item .order{background:#dbeafe;color:#1d4ed8}
+.recent-item .shop{background:#ccfbf1;color:#0f766e}
+.recent-item .exp{background:#fee2e2;color:#b91c1c}
+.seg-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg-tabs button{flex:1;min-width:90px}
+.seg-tabs button.active{background:var(--blue);color:#fff;border-color:transparent}
+.report-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.report-card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px}
+.report-card span{display:block;color:var(--muted);font-size:11px}
+.report-card strong{display:block;margin-top:4px;font-size:16px}
+.record{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0;background:var(--card)}
+.record strong{color:var(--blue)}
+.record .meta{font-size:12px;color:var(--muted);margin:3px 0}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px 8px;z-index:30;box-shadow:0 -4px 16px rgba(15,23,42,.08)}
+.bottom-nav button{flex:1;border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:700;padding:4px 2px}
+.bottom-nav .nav-ic{font-size:18px}
+.bottom-nav button.active{color:var(--blue)}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;z-index:70;padding:16px}
+.modal-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:340px;width:100%;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.modal-box h3{margin:0 0 8px}
+.modal-box p{margin:0 0 14px;font-size:13px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){
+body{padding-bottom:24px;padding-left:240px}
+header{padding:16px 28px}
+.head-inner{max-width:1140px}
+main{max-width:1140px;padding:22px 28px}
+.kpi-grid{grid-template-columns:repeat(4,1fr);gap:14px}
+.report-cards{grid-template-columns:repeat(4,1fr);gap:12px}
+.bottom-nav{top:0;right:auto;width:240px;flex-direction:column;justify-content:flex-start;padding:86px 14px 20px;gap:6px;border-top:0;border-right:1px solid var(--line)}
+.bottom-nav button{flex:0 0 auto;width:100%;flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;font-size:14px;border-radius:12px}
+.bottom-nav button:hover{background:var(--soft);color:var(--text)}
+.bottom-nav button.active{background:rgba(22,119,223,.12);color:var(--blue)}
+.bottom-nav .nav-ic{width:24px;text-align:center}
+#toast{bottom:28px;left:calc(50% + 120px)}
+}
+/* প্রিন্ট */
+#printArea{display:none}
+@media print{
+@page{size:A4;margin:12mm}
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+body{background:#fff!important;padding:0!important;margin:0!important}
+main{padding:0!important;max-width:none!important}
+.no-print,.tab,header,footer,#toast,.modal-overlay,.bottom-nav{display:none!important}
+#printArea{display:block!important}
+.print-sheet{color:#0f172a;background:#fff;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden}
+.print-hero{background:linear-gradient(135deg,#0f172a,#101d36 55%,#1677df);color:#fff;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.print-brand h1{margin:0;font-size:26px;color:#fff}
+.print-brand p{margin:4px 0 0;font-size:12px;color:#cbd5e1}
+.print-doc-meta{text-align:right}
+.print-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:6px}
+.print-doc-id{font-size:15px;font-weight:800}
+.print-doc-date{font-size:11px;color:#e2e8f0;margin-top:2px}
+.print-body{padding:22px 26px}
+.print-info-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-bottom:18px}
+.print-info-card{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #1677df;border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.7}
+.print-info-card .ic-title{font-size:10px;font-weight:800;color:#64748b;margin-bottom:4px}
+.print-sheet table{width:100%;border-collapse:collapse;margin:14px 0 18px;border:1px solid #cbd5e1}
+.print-sheet th{background:#101d36;color:#fff;font-size:12px;padding:10px 12px;text-align:left}
+.print-sheet td{border-top:1px solid #e2e8f0;padding:10px 12px;font-size:12.5px;color:#1e293b}
+.print-sheet tbody tr:nth-child(even){background:#f8fafc}
+.print-sheet .ta-right{text-align:right;white-space:nowrap}
+.print-sheet .ta-center{text-align:center}
+.print-sum{width:310px;margin-left:auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px 15px}
+.print-sum div{display:flex;justify-content:space-between;padding:5px 0;font-size:13px;color:#334155}
+.print-sum .g{border-top:2px solid #101d36;margin-top:7px;padding-top:9px;font-size:16px;font-weight:800;color:#1677df}
+.print-status{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534}
+.print-foot{margin-top:22px;padding:12px 26px;background:#f1f5f9;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:11px;color:#64748b}
+.memo{color:#000;background:#fff;border:2px solid #101d36;padding:16px;font-size:13px}
+.memo h1{margin:0;text-align:center;font-size:28px;color:#101d36}
+.memo .tag{display:table;margin:6px auto 12px;border:1px solid #101d36;border-radius:99px;padding:2px 18px;font-weight:700}
+.memo .line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted #555;padding:5px 0}
+.memo table{width:100%;border-collapse:collapse;margin-top:10px}
+.memo th,.memo td{border:1px solid #101d36;padding:6px 8px;text-align:left;vertical-align:top;height:28px}
+.memo .r{text-align:right;white-space:nowrap}
+.memo h3{margin:14px 0 0}
+.memo .thanks{text-align:center;margin-top:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="no-print">
+  <div class="head-inner">
+    <div><div class="brand">RT TRADERS</div><small>Invoice, Expense & Payables · Offline</small></div>
+    <button class="theme-btn" id="themeToggle" type="button">🌙 ডার্ক</button>
+  </div>
+</header>
+
+<main>
+  <section id="dashboard" class="tab">
+    <div class="dash-greeting"><h2>আসসালামু আলাইকুম</h2><p id="dashDateText">আজকের হিসাব ও কার্যক্রম</p></div>
+    <div class="dash-sec-title">KPI SUMMARY CARDS</div>
+    <div class="kpi-grid">
+      <div class="kpi-card blue"><div><div class="kpi-label">আজকের মোট বিক্রি</div><div class="kpi-val" id="kpiSales">৳ 0</div><div class="kpi-sub" id="kpiSalesCount"></div></div><div class="kpi-icon">📈</div></div>
+      <div class="kpi-card red"><div><div class="kpi-label">আজকের মোট খরচ</div><div class="kpi-val" id="kpiExp">৳ 0</div><div class="kpi-sub" id="kpiExpCount"></div></div><div class="kpi-icon">🧾</div></div>
+      <div class="kpi-card green"><div><div class="kpi-label">আজকের নিট ব্যালেন্স</div><div class="kpi-val" id="kpiNet">৳ 0</div><div class="kpi-sub">বিক্রি − খরচ</div></div><div class="kpi-icon">💰</div></div>
+      <div class="kpi-card amber"><div><div class="kpi-label">মোট পাওনাদার</div><div class="kpi-val" id="kpiPayable">৳ 0</div><div class="kpi-sub" id="kpiPayableCount"></div></div><div class="kpi-icon">🤝</div></div>
+    </div>
+
+    <div class="dash-sec-title">CHANNEL SALES BREAKDOWN</div>
+    <div class="channel-card">
+      <div class="channel-top">
+        <div><span>কাস্টমার অর্ডার বিক্রি</span><strong id="chOrderAmt">৳ 0</strong><span id="chOrderCnt"></span></div>
+        <div style="text-align:right"><span>সরাসরি দোকান বিক্রি</span><strong id="chShopAmt">৳ 0</strong><span id="chShopCnt"></span></div>
+      </div>
+      <div class="channel-bar"><div class="bar-order" id="chOrderBar"></div><div class="bar-shop" id="chShopBar"></div></div>
+      <div class="channel-pct"><span id="chOrderPct">0%</span><span id="chShopPct">0%</span></div>
+    </div>
+
+    <div class="dash-sec-title">COURIER</div>
+    <div class="channel-card"><div class="channel-top"><div><span>আজ কুরিয়ার থেকে পাওয়া</span><strong id="cpToday">৳ 0</strong><span id="cpCount"></span></div></div></div>
+
+    <div class="dash-sec-title">QUICK ACTION BUTTONS</div>
+    <div class="quick-grid">
+      <button class="q-btn c2" type="button" onclick="quickGo('invoice','Direct Shop Sale')"><span class="q-ic">🛒</span><span>দোকান বিক্রি</span><small>Shop Sale</small></button>
+      <button class="q-btn c3" type="button" onclick="quickGo('expense')"><span class="q-ic">＋</span><span>খরচ যোগ করুন</span><small>Add Expense</small></button>
+      <button class="q-btn c4" type="button" onclick="quickGo('payable')"><span class="q-ic">🤝</span><span>পাওনাদার এন্ট্রি</span><small>Payables</small></button>
+      <button class="q-btn c5" type="button" onclick="quickGo('courier')"><span class="q-ic">🚚</span><span>কুরিয়ার এন্ট্রি</span><small>Courier</small></button>
+    </div>
+
+    <div class="dash-sec-title">RECENT TRANSACTIONS</div>
+    <div class="recent-tabs">
+      <button type="button" class="active" id="recTabInv" onclick="setRecentMode('invoice')">সাম্প্রতিক ইনভয়েস</button>
+      <button type="button" id="recTabExp" onclick="setRecentMode('expense')">সাম্প্রতিক খরচ</button>
+    </div>
+    <div id="recentList"></div>
+  </section>
+
+  <section id="invoice" class="tab hidden">
+    <div class="panel">
+      <h2>নতুন ইনভয়েস</h2>
+      <div class="grid">
+        <div><label>ইনভয়েসের ধরন</label><select id="invType"><option value="Customer Order">Customer Order</option><option value="Direct Shop Sale">Direct Shop Sale</option></select></div>
+        <div><label>তারিখ</label><input id="invDate" type="date"></div>
+      </div>
+      <div class="grid">
+        <div><label>কাস্টমারের নাম</label><input id="custName" placeholder="নাম লিখুন"></div>
+        <div><label>মোবাইল নম্বর</label><input id="custPhone" placeholder="01XXXXXXXXX" inputmode="tel"></div>
+      </div>
+      <div id="addressWrap"><label>ঠিকানা</label><textarea id="custAddress" placeholder="কাস্টমারের ঠিকানা"></textarea></div>
+      <h3>পণ্যের বিবরণ</h3>
+      <div id="items"></div>
+      <button class="action" id="addItem" type="button">＋ পণ্য যোগ করুন</button>
+      <div class="grid" style="margin-top:10px">
+        <div><label>অগ্রিম পেমেন্ট (৳)</label><input id="advance" type="number" min="0" value="0"></div>
+        <div><label>অগ্রিম পেমেন্টের মাধ্যম</label>
+          <select id="advanceMethod">
+            <option value="">নির্বাচন করুন</option><option value="Cash">ক্যাশ (Cash)</option><option value="Nagad">নগদ (Nagad)</option><option value="bKash">বিকাশ (bKash)</option><option value="Rocket">রকেট (Rocket)</option><option value="Bank">ব্যাংক (Bank)</option>
+          </select>
+        </div>
+      </div>
+      <div class="total">
+        <div><span>মোট বিক্রিত মূল্য</span><strong id="subtotal">৳ 0</strong></div>
+        <div><span>(-) অগ্রিম পেমেন্ট</span><strong id="advanceShow">৳ 0</strong></div>
+        <div class="grand"><span>টোটাল</span><strong id="due">৳ 0</strong></div>
+      </div>
+      <div class="actions">
+        <button class="action primary" id="saveInvoice" type="button">ইনভয়েস সংরক্ষণ</button>
+        <button class="action" id="previewInvoice" type="button">প্রিন্ট / PDF</button>
+        <button class="action whatsapp" id="waInvoice" type="button">WhatsApp শেয়ার</button>
+        <button class="action" id="clearInvoice" type="button">নতুন করে লিখুন</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="expense" class="tab hidden">
+    <div class="panel">
+      <h2>নতুন খরচ সংরক্ষণ</h2>
+      <label>তারিখ</label><input id="expDate" type="date">
+      <h3>খরচের বিবরণ</h3>
+      <div id="expRows"></div>
+      <button class="action" id="expAdd" type="button">＋ যোগ করুন</button>
+      <label>পেমেন্টের মাধ্যম</label>
+      <select id="expMethod"><option>Cash</option><option>Bank</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>অন্যান্য</option></select>
+      <div class="total"><div class="grand"><span>মোট খরচ</span><strong id="expTotal">৳ 0</strong></div></div>
+      <div class="actions">
+        <button class="action primary" id="saveExpense" type="button">খরচ সংরক্ষণ</button>
+        <button class="action" id="printExpenses" type="button">দৈনিক খরচের PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="courier" class="tab hidden">
+    <div class="panel">
+      <h2>🚚 কুরিয়ার থেকে পাওয়া টাকা</h2>
+      <label>তারিখ</label><input id="cpDate" type="date">
+      <label>কুরিয়ার নাম</label><input id="cpName" placeholder="যেমন: কুরিয়ারের নাম">
+      <label>কুরিয়ার ইনভয়েস</label><input id="cpInv" placeholder="ইনভয়েস নম্বর">
+      <label>পেমেন্টের মাধ্যম</label>
+      <select id="cpMethod"><option>Bank</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Cash</option><option>অন্যান্য</option></select>
+      <label>টাকার পরিমাণ (৳)</label><input id="cpAmount" type="number" min="0" placeholder="0">
+      <div class="actions"><button class="action primary" id="saveCourier" type="button">সংরক্ষণ</button></div>
+    </div>
+  </section>
+
+  <section id="payable" class="tab hidden">
+    <div class="panel">
+      <h2>পাওনাদার এন্ট্রি (RT Traders থেকে কেউ টাকা পেলে)</h2>
+      <div class="grid">
+        <div><label>তারিখ</label><input id="payDate" type="date"></div>
+        <div><label>টাকার পরিমাণ (৳)</label><input id="payAmount" type="number" min="0" placeholder="0"></div>
+      </div>
+      <div class="grid">
+        <div><label>পাওনাদারের নাম</label><input id="payName" placeholder="নাম লিখুন"></div>
+        <div><label>মোবাইল নম্বর</label><input id="payPhone" placeholder="01XXXXXXXXX" inputmode="tel"></div>
+      </div>
+      <label>ঠিকানা</label><textarea id="payAddress" placeholder="পাওনাদারের ঠিকানা"></textarea>
+      <label>বিবরণ (কী কাজে খরচ হয়েছে উল্লেখ করুন)</label><textarea id="payNote" placeholder="কী কাজে খরচ হয়েছে তা স্পষ্ট করে লিখুন"></textarea>
+      <div class="actions">
+        <button class="action primary" id="savePayable" type="button">পাওনাদার সংরক্ষণ</button>
+        <button class="action" id="previewPayable" type="button">প্রিন্ট / PDF</button>
+        <button class="action whatsapp" id="waPayable" type="button">WhatsApp শেয়ার</button>
+        <button class="action" id="clearPayable" type="button">নতুন করে লিখুন</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="tab hidden">
+    <div class="panel">
+      <h2>প্রোডাক্ট ক্যাটাগরি</h2>
+      <div class="row">
+        <input id="catInput" placeholder="নতুন ক্যাটাগরির নাম লিখুন">
+        <button class="action primary" id="addCatBtn" type="button" style="flex:0 0 110px">＋ যোগ</button>
+      </div>
+      <div id="catChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"></div>
+    </div>
+    <div class="panel">
+      <h2>RT Traders প্রোডাক্ট লিস্ট</h2>
+      <div class="grid">
+        <div><label>পণ্যের নাম</label><input id="prodName" placeholder="পণ্যের নাম লিখুন"></div>
+        <div><label>ক্যাটাগরি</label><select id="prodCat"></select></div>
+      </div>
+      <div class="grid">
+        <div><label>বিক্রিত মূল্য (৳)</label><input id="prodPrice" type="number" min="0" placeholder="0"></div>
+        <div><label>একক / নোট (ঐচ্ছিক)</label><input id="prodUnit" placeholder="যেমন: পিস / কেজি / সেট"></div>
+      </div>
+      <div class="actions">
+        <button class="action primary" id="saveProdBtn" type="button">প্রোডাক্ট সংরক্ষণ</button>
+        <button class="action" id="clearProdBtn" type="button">নতুন করে লিখুন</button>
+      </div>
+      <h3 style="margin-top:16px">সংরক্ষিত প্রোডাক্ট</h3>
+      <div class="grid" style="margin-bottom:8px">
+        <input id="prodSearch" placeholder="প্রোডাক্ট খুঁজুন...">
+        <select id="prodFilterCat"><option value="all">সব ক্যাটাগরি</option></select>
+      </div>
+      <div id="prodList"></div>
+    </div>
+  </section>
+
+  <section id="archive" class="tab hidden">
+    <div class="panel">
+      <h2>সংরক্ষিত রেকর্ড ও রিপোর্ট</h2>
+      <input id="search" placeholder="ইনভয়েস নম্বর / নাম / মোবাইল / বিবরণ খুঁজুন" style="margin-bottom:10px">
+      <div class="seg-tabs">
+        <button class="action active" id="showInvoices" type="button">ইনভয়েস</button>
+        <button class="action" id="showExpenses" type="button">খরচ</button>
+        <button class="action" id="showPayables" type="button">পাওনাদার</button>
+        <button class="action" id="showCouriers" type="button">কুরিয়ার</button>
+      </div>
+      <div class="actions" style="margin-top:6px;margin-bottom:12px">
+        <button class="action" id="backupBtn" type="button">⬇️ ব্যাকআপ JSON</button>
+        <button class="action" id="restoreBtn" type="button">⬆️ রিস্টোর JSON</button>
+        <input id="restoreFile" type="file" accept=".json,application/json" class="hidden">
+      </div>
+      <div class="panel" style="padding:12px;margin-bottom:10px">
+        <h3 style="margin-top:0">মাসিক রিপোর্ট ফিল্টার</h3>
+        <div class="grid">
+          <div><label>মাস নির্বাচন করুন</label><input id="reportMonth" type="month"></div>
+          <div id="reportTypeWrap"><label>ইনভয়েসের ধরন</label><select id="reportType"><option value="all">সব ইনভয়েস</option><option value="Customer Order">Customer Order</option><option value="Direct Shop Sale">Direct Shop Sale</option></select></div>
+        </div>
+        <div class="actions">
+          <button class="action primary" id="printReportBtn" type="button">রিপোর্ট PDF / প্রিন্ট</button>
+          <button class="action" id="clearFilterBtn" type="button">ফিল্টার মুছুন</button>
+        </div>
+      </div>
+      <div id="summaryCards"></div>
+      <div id="records"></div>
+    </div>
+  </section>
+
+  <div id="printArea"></div>
+</main>
+
+<nav class="bottom-nav no-print">
+  <button type="button" class="active" data-nav="dashboard" onclick="switchTab('dashboard')"><span class="nav-ic">🏠</span><span>ড্যাশবোর্ড</span></button>
+  <button type="button" data-nav="products" onclick="switchTab('products')"><span class="nav-ic">📦</span><span>প্রোডাক্ট</span></button>
+  <button type="button" data-nav="expense" onclick="switchTab('expense')"><span class="nav-ic">💳</span><span>খরচ</span></button>
+  <button type="button" data-nav="payable" onclick="switchTab('payable')"><span class="nav-ic">🤝</span><span>পাওনাদার</span></button>
+  <button type="button" data-nav="archive" onclick="switchTab('archive')"><span class="nav-ic">🗂️</span><span>সংরক্ষিত</span></button>
+</nav>
+
+<div id="toast"></div>
+<div id="confirmModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3>নিশ্চিত করুন</h3>
+    <p id="confirmText">আপনি কি নিশ্চিত?</p>
+    <div class="actions">
+      <button class="action" id="confirmCancel" type="button">বাতিল</button>
+      <button class="action danger" id="confirmOk" type="button">মুছে ফেলুন</button>
+    </div>
+  </div>
+</div>
+<footer>RT Traders · ফাইলটি মোবাইলে রেখে অফলাইনে ব্যবহার করুন</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const now = new Date();
+const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const currentMonth = today.slice(0, 7);
+
+let invoices = [], expenses = [], payables = [], categories = [], products = [];
+const load = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
+};
+invoices = load('rt_invoices', []);
+expenses = load('rt_expenses', []);
+payables = load('rt_payables', []);
+categories = load('rt_categories', ['সাধারণ']);
+products = load('rt_products', []);
+let courierPays = load('rt_courier', []);
+
+let archiveMode = 'invoice', recentMode = 'invoice', confirmCallback = null;
+
+function saveAll() {
+  localStorage.setItem('rt_invoices', JSON.stringify(invoices));
+  localStorage.setItem('rt_expenses', JSON.stringify(expenses));
+  localStorage.setItem('rt_payables', JSON.stringify(payables));
+  localStorage.setItem('rt_categories', JSON.stringify(categories));
+  localStorage.setItem('rt_products', JSON.stringify(products));
+  localStorage.setItem('rt_courier', JSON.stringify(courierPays));
+}
+const money = n => '৳ ' + Number(n || 0).toLocaleString('en-IN');
+const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const makeId = (prefix, dateStr) => `${prefix}-${(dateStr || today).replaceAll('-', '')}-${Math.floor(1000 + Math.random() * 9000)}`;
+const total = (list, key) => Math.round(list.reduce((s, x) => s + Number(x[key] || 0), 0) * 100) / 100;
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function askConfirm(text, onOk) {
+  $('confirmText').textContent = text;
+  confirmCallback = onOk;
+  $('confirmModal').classList.remove('hidden');
+}
+$('confirmCancel').onclick = () => { $('confirmModal').classList.add('hidden'); confirmCallback = null; };
+$('confirmOk').onclick = () => {
+  $('confirmModal').classList.add('hidden');
+  if (confirmCallback) confirmCallback();
+  confirmCallback = null;
+};
+
+function applyTheme(mode) {
+  document.body.classList.toggle('dark', mode === 'dark');
+  $('themeToggle').textContent = mode === 'dark' ? '☀️ লাইট' : '🌙 ডার্ক';
+  localStorage.setItem('rt_theme', mode);
+}
+applyTheme(localStorage.getItem('rt_theme') || 'light');
+$('themeToggle').onclick = () => applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+
+$('invDate').value = today;
+$('expDate').value = today;
+$('payDate').value = today;
+$('cpDate').value = today;
+$('reportMonth').value = currentMonth;
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab').forEach(el => el.classList.toggle('hidden', el.id !== tabId));
+  document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === tabId));
+  if (tabId === 'dashboard') renderDashboard();
+  if (tabId === 'products') renderProducts();
+  if (tabId === 'archive') renderRecords();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function quickGo(tabId, type) {
+  switchTab(tabId);
+  if (tabId === 'invoice' && type) {
+    $('invType').value = type;
+    $('invType').dispatchEvent(new Event('change'));
+  }
+}
+function printHtml(html) {
+  $('printArea').innerHTML = html;
+  window.print();
+}
+function openWhatsApp(phone, text) {
+  let clean = String(phone || '').replace(/\D/g, '');
+  if (clean.length === 11 && clean.startsWith('0')) clean = '88' + clean;
+  window.open(`https://wa.me/${clean}?text=${encodeURIComponent(text)}`, '_blank');
+}
+
+/* ================= INVOICE ================= */
+function addItem(name = '', price = '') {
+  const d = document.createElement('div');
+  d.className = 'item';
+  d.innerHTML = `<div class="row">
+    <div><label>পণ্যের নাম</label><input class="pname" placeholder="পণ্যের নাম" value="${esc(name)}"></div>
+    <div><label>বিক্রিত মূল্য (৳)</label><input class="pprice" type="number" min="0" placeholder="0" value="${esc(price)}"></div>
+    <button class="action danger remove" type="button" style="flex:0 0 44px">×</button>
+  </div>`;
+  $('items').append(d);
+  d.querySelectorAll('input').forEach(x => x.addEventListener('input', calcInvoice));
+  d.querySelector('.remove').onclick = () => { d.remove(); calcInvoice(); };
+  calcInvoice();
+}
+function getItems() {
+  return [...document.querySelectorAll('#items .item')]
+    .map(x => ({ name: x.querySelector('.pname').value.trim(), price: Number(x.querySelector('.pprice').value || 0) }))
+    .filter(x => x.name || x.price > 0);
+}
+function calcInvoice() {
+  const sub = total(getItems(), 'price');
+  const adv = Number($('advance').value || 0);
+  $('subtotal').textContent = money(sub);
+  $('advanceShow').textContent = '− ' + money(adv);
+  $('due').textContent = money(sub - adv);
+}
+$('addItem').onclick = () => addItem();
+$('advance').addEventListener('input', calcInvoice);
+$('invType').onchange = () => {
+  $('addressWrap').classList.toggle('hidden', $('invType').value === 'Direct Shop Sale');
+};
+addItem();
+
+/* ফর্ম না বদলালে সংরক্ষণ, প্রিন্ট ও WhatsApp-এ একই আইডি থাকে */
+let lastKey = '', lastId = '';
+function formId() {
+  const key = JSON.stringify([$('invType').value, $('invDate').value, $('custName').value, $('custPhone').value, $('custAddress').value, getItems(), $('advance').value, $('advanceMethod').value]);
+  if (key !== lastKey) { lastKey = key; lastId = makeId('RT', $('invDate').value); }
+  return lastId;
+}
+function buildInvoiceData() {
+  const type = $('invType').value;
+  const items = getItems();
+  const subtotal = total(items, 'price');
+  const advance = Number($('advance').value || 0);
+  return {
+    id: formId(), type, date: $('invDate').value || today,
+    name: $('custName').value.trim(), phone: $('custPhone').value.trim(),
+    address: type === 'Direct Shop Sale' ? '' : $('custAddress').value.trim(),
+    items, subtotal, advance, advanceMethod: $('advanceMethod').value, due: subtotal - advance
+  };
+}
+function checkInvoice(x) {
+  if (!x.items.length) return 'কমপক্ষে একটি পণ্য যোগ করুন';
+  if (x.advance > x.subtotal) return 'অগ্রিম পেমেন্ট মোট মূল্যের বেশি হতে পারবে না';
+  return '';
+}
+
+/* ইনভয়েস (আগের ডিজাইন), মেমো */
+function invoicePrintHtml(x) {
+  const isPaid = Number(x.due || 0) <= 0;
+  return `<div class="print-sheet">
+    <div class="print-hero">
+      <div class="print-brand"><h1>RT TRADERS</h1><p>মেমো</p></div>
+      <div class="print-doc-meta">
+        <div class="print-badge">${esc(x.type)}</div>
+        <div class="print-doc-id">মেমো নং: ${esc(x.id)}</div>
+        <div class="print-doc-date">তারিখ: ${esc(x.date)}</div>
+      </div>
+    </div>
+    <div class="print-body">
+      <div class="print-info-grid">
+        <div class="print-info-card">
+          <div class="ic-title">ক্রেতার তথ্য / Bill To</div>
+          <b>${esc(x.name || 'Direct Shop Customer')}</b><br>
+          ${x.phone ? `মোবাইল: ${esc(x.phone)}<br>` : ''}
+          ${x.address ? `ঠিকানা: ${esc(x.address)}` : ''}
+        </div>
+        <div class="print-info-card">
+          <div class="ic-title">মেমো সারাংশ</div>
+          ${isPaid ? 'অবস্থা: <span class="print-status">পরিশোধিত (Paid)</span><br>' : ''}
+          মোট পণ্য: ${x.items.length}টি<br>
+          পেমেন্ট মাধ্যম: ${esc(x.advanceMethod || '—')}
+        </div>
+      </div>
+      <table>
+        <thead><tr><th class="ta-center" style="width:46px">#</th><th>পণ্যের বিবরণ</th><th class="ta-right" style="width:160px">বিক্রিত মূল্য</th></tr></thead>
+        <tbody>${x.items.map((i, n) => `<tr><td class="ta-center">${n + 1}</td><td>${esc(i.name)}</td><td class="ta-right"><b>${money(i.price)}</b></td></tr>`).join('')}</tbody>
+      </table>
+      <div class="print-sum">
+        <div><span>মোট বিক্রিত মূল্য</span><b>${money(x.subtotal)}</b></div>
+        <div><span>(-) অগ্রিম পেমেন্ট</span><b>− ${money(x.advance)}</b></div>
+        <div class="g"><span>টোটাল</span><b>${money(x.due)}</b></div>
+      </div>
+    </div>
+    <div class="print-foot">
+      <span>ধন্যবাদ আমাদের সাথে থাকার জন্য — <b>RT Traders</b></span>
+      <span>তৈরির তারিখ: ${today}</span>
+    </div>
+  </div>`;
+}
+function invoiceWaText(x) {
+  const lines = x.items.map(i => `• ${i.name}: ${money(i.price)}`).join('\n');
+  return `*RT TRADERS — ইনভয়েস*\nআইডি: ${x.id}\nতারিখ: ${x.date}\nক্রেতা: ${x.name || 'Direct Shop'}\n\n*পণ্য:*\n${lines}\n\nমোট মূল্য: ${money(x.subtotal)}\nঅগ্রিম: ${money(x.advance)}${x.advanceMethod ? ' (' + x.advanceMethod + ')' : ''}\nটোটাল: ${money(x.due)}\n\nধন্যবাদ!`;
+}
+$('saveInvoice').onclick = () => {
+  const x = buildInvoiceData();
+  const err = checkInvoice(x);
+  if (err) return showToast(err);
+  if (x.type === 'Customer Order' && !x.name) return showToast('কাস্টমারের নাম লিখুন');
+  if (x.advance > 0 && !x.advanceMethod) return showToast('অগ্রিম পেমেন্টের মাধ্যম নির্বাচন করুন');
+  if (invoices.some(y => y.id === x.id)) return showToast('আগেই সংরক্ষিত। নতুন বিক্রি হলে "নতুন করে লিখুন" চাপুন');
+  invoices.unshift(x);
+  saveAll();
+  showToast('ইনভয়েস সংরক্ষণ হয়েছে: ' + x.id);
+  renderDashboard();
+};
+$('previewInvoice').onclick = () => {
+  const x = buildInvoiceData();
+  const err = checkInvoice(x);
+  if (err) return showToast(err);
+  printHtml(invoicePrintHtml(x));
+};
+$('waInvoice').onclick = () => {
+  const x = buildInvoiceData();
+  const err = checkInvoice(x);
+  if (err) return showToast(err);
+  openWhatsApp(x.phone, invoiceWaText(x));
+};
+$('clearInvoice').onclick = () => {
+  ['custName', 'custPhone', 'custAddress'].forEach(id => $(id).value = '');
+  $('items').innerHTML = '';
+  $('advance').value = 0;
+  $('advanceMethod').value = '';
+  addItem();
+  lastKey = '';
+  showToast('নতুন ইনভয়েসের জন্য প্রস্তুত');
+};
+
+/* ================= EXPENSE ================= */
+function expRowsData() {
+  return [...document.querySelectorAll('#expRows .item')]
+    .map(d => ({ note: d.querySelector('.en').value.trim(), amount: Number(d.querySelector('.ea').value || 0) }))
+    .filter(r => r.note || r.amount);
+}
+function calcExpense() { $('expTotal').textContent = money(total(expRowsData(), 'amount')); }
+function addExpRow() {
+  const d = document.createElement('div');
+  d.className = 'item';
+  d.innerHTML = `<div class="row">
+    <div style="flex:2"><label>বিবরণ</label><input class="en" placeholder="যেমন: যাতায়াত"></div>
+    <div><label>টাকা (৳)</label><input class="ea" type="number" min="0" placeholder="0"></div>
+    <button class="action danger" type="button" style="flex:0 0 44px">×</button>
+  </div>`;
+  d.addEventListener('input', calcExpense);
+  d.querySelector('button').onclick = () => {
+    d.remove();
+    if (!$('expRows').children.length) addExpRow();
+    calcExpense();
+  };
+  $('expRows').append(d);
+}
+addExpRow();
+$('expAdd').onclick = addExpRow;
+
+function expensePrintHtml(list, title) {
+  const lines = list.flatMap(x => x.items ? x.items.map(i => ({ date: x.date, method: x.method, note: i.note, amount: i.amount })) : [x]);
+  return `<div class="print-sheet">
+    <div class="print-hero">
+      <div class="print-brand"><h1>RT TRADERS</h1><p>${esc(title)}</p></div>
+      <div class="print-doc-meta"><div class="print-badge">Expense Report</div><div class="print-doc-id">মোট রশিদ: ${list.length}টি</div><div class="print-doc-date">প্রস্তুতের তারিখ: ${today}</div></div>
+    </div>
+    <div class="print-body">
+      <table>
+        <thead><tr><th>#</th><th>তারিখ</th><th>বিবরণ</th><th>মাধ্যম</th><th class="ta-right">টাকা</th></tr></thead>
+        <tbody>${lines.map((x, n) => `<tr><td class="ta-center">${n + 1}</td><td>${esc(x.date)}</td><td>${esc(x.note)}</td><td>${esc(x.method)}</td><td class="ta-right"><b>${money(x.amount)}</b></td></tr>`).join('')}</tbody>
+      </table>
+      <div class="print-sum"><div class="g"><span>মোট খরচ</span><b>${money(total(lines, 'amount'))}</b></div></div>
+    </div>
+    <div class="print-foot"><span><b>RT Traders</b> · Expense Statement</span><span>Offline Generated Report</span></div>
+  </div>`;
+}
+$('saveExpense').onclick = () => {
+  const items = expRowsData();
+  if (!items.length || items.some(r => !r.note || !(r.amount > 0))) return showToast('প্রতিটি লাইনে বিবরণ ও টাকা লিখুন');
+  const date = $('expDate').value || today;
+  expenses.unshift({
+    id: makeId('EXP', date), date, items, amount: total(items, 'amount'),
+    note: items.map(r => `${r.note} (${money(r.amount)})`).join(', '),
+    method: $('expMethod').value
+  });
+  saveAll();
+  $('expRows').innerHTML = '';
+  addExpRow();
+  calcExpense();
+  renderDashboard();
+  showToast('খরচ সংরক্ষণ হয়েছে');
+};
+$('printExpenses').onclick = () => {
+  const date = $('expDate').value || today;
+  const list = expenses.filter(x => x.date === date);
+  if (!list.length) return showToast('এই তারিখে কোনো খরচ পাওয়া যায়নি');
+  printHtml(expensePrintHtml(list, 'দৈনিক খরচের হিসাব (' + date + ')'));
+};
+
+/* ================= COURIER ================= */
+$('saveCourier').onclick = () => {
+  const name = $('cpName').value.trim(), invoice = $('cpInv').value.trim(), amount = Number($('cpAmount').value || 0);
+  if (!name || !(amount > 0)) return showToast('কুরিয়ার নাম ও টাকার পরিমাণ লিখুন');
+  if (invoice && courierPays.some(x => x.name === name && x.invoice === invoice)) return showToast('এই কুরিয়ার ইনভয়েস আগেই তোলা হয়েছে');
+  const date = $('cpDate').value || today;
+  courierPays.unshift({ id: makeId('CR', date), date, name, invoice, method: $('cpMethod').value, amount });
+  saveAll();
+  $('cpInv').value = '';
+  $('cpAmount').value = '';
+  renderDashboard();
+  showToast('কুরিয়ার পেমেন্ট সংরক্ষণ হয়েছে');
+};
+function courierTable(list) {
+  return `<table><tr><th>তারিখ</th><th>কুরিয়ার</th><th>কুরিয়ার ইনভয়েস</th><th>মাধ্যম</th><th class="r">টাকা</th></tr>
+    ${list.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.name)}</td><td>${esc(x.invoice || '—')}</td><td>${esc(x.method)}</td><td class="r">${money(x.amount)}</td></tr>`).join('')}
+    <tr><th colspan="4" class="r">টোটাল</th><th class="r">${money(total(list, 'amount'))}</th></tr></table>`;
+}
+const courierMemo = (list, title) => `<div class="memo"><h1>RT TRADERS</h1><div class="tag">${esc(title)}</div>${courierTable(list)}</div>`;
+
+/* ================= PAYABLE ================= */
+function buildPayableData() {
+  return {
+    id: makeId('PAY', $('payDate').value),
+    date: $('payDate').value || today,
+    name: $('payName').value.trim(),
+    phone: $('payPhone').value.trim(),
+    address: $('payAddress').value.trim(),
+    note: $('payNote').value.trim(),
+    amount: Number($('payAmount').value || 0)
+  };
+}
+function payablePrintHtml(x) {
+  return `<div class="print-sheet">
+    <div class="print-hero">
+      <div class="print-brand"><h1>RT TRADERS</h1><p>পাওনাদার রসিদ / PAYABLE SLIP</p></div>
+      <div class="print-doc-meta"><div class="print-badge">Payable Record</div><div class="print-doc-id">${esc(x.id)}</div><div class="print-doc-date">তারিখ: ${esc(x.date)}</div></div>
+    </div>
+    <div class="print-body">
+      <div class="print-info-grid">
+        <div class="print-info-card"><div class="ic-title">পাওনাদারের তথ্য</div><b>${esc(x.name || '—')}</b><br>মোবাইল: ${esc(x.phone || '—')}<br>ঠিকানা: ${esc(x.address || '—')}</div>
+        <div class="print-info-card"><div class="ic-title">কী কাজে খরচ হয়েছে</div>${esc(x.note || '—')}</div>
+      </div>
+      <div class="print-sum"><div><span>রেকর্ড আইডি</span><b>${esc(x.id)}</b></div><div class="g"><span>মোট পাওনা টাকা</span><b>${money(x.amount)}</b></div></div>
+    </div>
+    <div class="print-foot"><span><b>RT Traders</b> · Payable Statement</span><span>তৈরির তারিখ: ${today}</span></div>
+  </div>`;
+}
+const payableWaText = x => `*RT TRADERS — পাওনাদার হিসাব*\nআইডি: ${x.id}\nতারিখ: ${x.date}\nনাম: ${x.name}\nমোবাইল: ${x.phone || '—'}\nঠিকানা: ${x.address || '—'}\nবিবরণ (কী কাজে খরচ): ${x.note}\nমোট পাওনা: ${money(x.amount)}\n\nধন্যবাদ — RT Traders`;
+$('savePayable').onclick = () => {
+  const x = buildPayableData();
+  if (!x.name || x.amount <= 0 || !x.note) return showToast('নাম, বিবরণ ও সঠিক টাকার পরিমাণ লিখুন');
+  payables.unshift(x);
+  saveAll();
+  showToast('পাওনাদার সংরক্ষণ হয়েছে: ' + x.id);
+  renderDashboard();
+};
+$('previewPayable').onclick = () => {
+  const x = buildPayableData();
+  if (!x.name || x.amount <= 0) return showToast('নাম ও টাকার পরিমাণ লিখুন');
+  printHtml(payablePrintHtml(x));
+};
+$('waPayable').onclick = () => {
+  const x = buildPayableData();
+  if (!x.name || x.amount <= 0) return showToast('নাম ও টাকার পরিমাণ লিখুন');
+  openWhatsApp(x.phone, payableWaText(x));
+};
+$('clearPayable').onclick = () => {
+  ['payName', 'payPhone', 'payAddress', 'payNote', 'payAmount'].forEach(id => $(id).value = '');
+  showToast('নতুন এন্ট্রির জন্য প্রস্তুত');
+};
+
+/* ================= PRODUCTS & CATEGORIES ================= */
+function renderCategories() {
+  if (!categories.length) categories = ['সাধারণ'];
+  const options = categories.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  const prevCat = $('prodCat').value;
+  const prevFilter = $('prodFilterCat').value || 'all';
+  $('prodCat').innerHTML = options;
+  if (categories.includes(prevCat)) $('prodCat').value = prevCat;
+  $('prodFilterCat').innerHTML = '<option value="all">সব ক্যাটাগরি</option>' + options;
+  if (categories.includes(prevFilter)) $('prodFilterCat').value = prevFilter;
+  $('catChips').innerHTML = categories.map((c, i) =>
+    `<span style="display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:600">${esc(c)}
+    ${categories.length > 1 ? `<button type="button" data-del-cat="${i}" style="border:0;background:transparent;color:var(--red);font-weight:800;padding:0 2px">×</button>` : ''}</span>`).join('');
+  document.querySelectorAll('[data-del-cat]').forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.delCat);
+    askConfirm(`"${categories[i]}" ক্যাটাগরিটি মুছে ফেলবেন?`, () => {
+      categories.splice(i, 1);
+      saveAll();
+      renderProducts();
+      showToast('ক্যাটাগরি মুছে ফেলা হয়েছে');
+    });
+  });
+}
+function renderProducts() {
+  renderCategories();
+  const q = $('prodSearch').value.toLowerCase();
+  const cat = $('prodFilterCat').value || 'all';
+  const list = products.filter(p => (cat === 'all' || p.category === cat) &&
+    [p.name, p.category, p.unit].join(' ').toLowerCase().includes(q));
+  if (!list.length) {
+    $('prodList').innerHTML = '<p class="small">কোনো প্রোডাক্ট পাওয়া যায়নি।</p>';
+    return;
+  }
+  $('prodList').innerHTML = list.map(p => `<div class="record">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+      <div><strong>${esc(p.name)}</strong><div class="meta">ক্যাটাগরি: ${esc(p.category || 'সাধারণ')}${p.unit ? ' · ' + esc(p.unit) : ''}</div></div>
+      <b>${money(p.price)}</b>
+    </div>
+    <div class="actions">
+      <button class="action primary" type="button" data-use-prod="${esc(p.id)}">ইনভয়েসে যোগ করুন</button>
+      <button class="action danger" type="button" data-del-prod="${esc(p.id)}">মুছুন</button>
+    </div>
+  </div>`).join('');
+  document.querySelectorAll('[data-use-prod]').forEach(b => b.onclick = () => {
+    const p = products.find(x => x.id === b.dataset.useProd);
+    if (!p) return;
+    addItem(p.name, p.price);
+    switchTab('invoice');
+    showToast(`"${p.name}" ইনভয়েসে যোগ হয়েছে`);
+  });
+  document.querySelectorAll('[data-del-prod]').forEach(b => b.onclick = () => {
+    askConfirm('এই প্রোডাক্টটি মুছে ফেলতে চান?', () => {
+      products = products.filter(x => x.id !== b.dataset.delProd);
+      saveAll();
+      renderProducts();
+      showToast('প্রোডাক্ট মুছে ফেলা হয়েছে');
+    });
+  });
+}
+$('addCatBtn').onclick = () => {
+  const name = $('catInput').value.trim();
+  if (!name) return showToast('ক্যাটাগরির নাম লিখুন');
+  if (categories.includes(name)) return showToast('এই ক্যাটাগরি ইতিমধ্যেই আছে');
+  categories.push(name);
+  $('catInput').value = '';
+  saveAll();
+  renderProducts();
+  showToast('ক্যাটাগরি যোগ হয়েছে');
+};
+$('saveProdBtn').onclick = () => {
+  const name = $('prodName').value.trim();
+  if (!name) return showToast('পণ্যের নাম লিখুন');
+  products.unshift({ id: makeId('PRD', today), name, category: $('prodCat').value || 'সাধারণ', price: Number($('prodPrice').value || 0), unit: $('prodUnit').value.trim() });
+  saveAll();
+  ['prodName', 'prodPrice', 'prodUnit'].forEach(id => $(id).value = '');
+  renderProducts();
+  showToast('প্রোডাক্ট সংরক্ষণ হয়েছে');
+};
+$('clearProdBtn').onclick = () => ['prodName', 'prodPrice', 'prodUnit'].forEach(id => $(id).value = '');
+$('prodSearch').oninput = renderProducts;
+$('prodFilterCat').onchange = renderProducts;
+
+/* ================= DASHBOARD ================= */
+function setRecentMode(mode) {
+  recentMode = mode;
+  $('recTabInv').classList.toggle('active', mode === 'invoice');
+  $('recTabExp').classList.toggle('active', mode === 'expense');
+  renderRecent();
+}
+function renderRecent() {
+  const isInv = recentMode === 'invoice';
+  const list = (isInv ? invoices : expenses).slice(0, 5);
+  if (!list.length) {
+    $('recentList').innerHTML = `<div class="recent-item"><span>এখনো কোনো ${isInv ? 'ইনভয়েস' : 'খরচ'} সংরক্ষণ করা হয়নি।</span></div>`;
+    return;
+  }
+  $('recentList').innerHTML = list.map(x => {
+    if (!isInv) return `<div class="recent-item"><div><strong>${esc(x.note)}</strong><span>${money(x.amount)} · ${esc(x.method)} · ${esc(x.date)}</span></div><span class="recent-badge exp">Expense</span></div>`;
+    const shop = x.type === 'Direct Shop Sale';
+    return `<div class="recent-item"><div>
+      <strong>${esc(x.id)} · ${esc(shop ? 'সরাসরি দোকান বিক্রি' : (x.name || 'কাস্টমার অর্ডার'))}</strong>
+      <span>${money(x.subtotal)} · তারিখ: ${esc(x.date)} ${x.advance > 0 ? '· অগ্রিম: ' + money(x.advance) : ''}</span>
+    </div><span class="recent-badge ${shop ? 'shop' : 'order'}">${shop ? 'Direct Shop' : 'Order'}</span></div>`;
+  }).join('');
+}
+function renderDashboard() {
+  $('dashDateText').textContent = 'আজকের হিসাব ও কার্যক্রম · ' + today;
+  const todayInv = invoices.filter(x => x.date === today);
+  const todayExp = expenses.filter(x => x.date === today);
+  const todayCp = courierPays.filter(x => x.date === today);
+  const sales = total(todayInv, 'subtotal') + total(todayCp, 'amount');
+  $('cpToday').textContent = money(total(todayCp, 'amount'));
+  $('cpCount').textContent = todayCp.length + 'টি পেমেন্ট';
+  const spent = total(todayExp, 'amount');
+  $('kpiSales').textContent = money(sales);
+  $('kpiSalesCount').textContent = todayInv.length + 'টি ইনভয়েস';
+  $('kpiExp').textContent = money(spent);
+  $('kpiExpCount').textContent = todayExp.length + 'টি রশিদ';
+  $('kpiNet').textContent = money(sales - spent);
+  $('kpiPayable').textContent = money(total(payables, 'amount'));
+  $('kpiPayableCount').textContent = payables.length + ' জন পাওনাদার';
+
+  const source = todayInv.length ? todayInv : invoices;
+  const order = source.filter(x => x.type !== 'Direct Shop Sale');
+  const shop = source.filter(x => x.type === 'Direct Shop Sale');
+  const orderAmt = total(order, 'subtotal'), shopAmt = total(shop, 'subtotal');
+  const all = orderAmt + shopAmt;
+  const orderPct = all ? Math.round(orderAmt / all * 100) : 0;
+  const shopPct = all ? 100 - orderPct : 0;
+  $('chOrderAmt').textContent = money(orderAmt);
+  $('chOrderCnt').textContent = `(${order.length}টি অর্ডার)`;
+  $('chShopAmt').textContent = money(shopAmt);
+  $('chShopCnt').textContent = `(${shop.length}টি বিক্রি)`;
+  $('chOrderBar').style.width = orderPct + '%';
+  $('chShopBar').style.width = shopPct + '%';
+  $('chOrderPct').textContent = orderPct + '%';
+  $('chShopPct').textContent = shopPct + '%';
+  renderRecent();
+}
+
+/* ================= ARCHIVE & REPORTS ================= */
+function setArchiveMode(mode) {
+  archiveMode = mode;
+  $('showInvoices').classList.toggle('active', mode === 'invoice');
+  $('showExpenses').classList.toggle('active', mode === 'expense');
+  $('showPayables').classList.toggle('active', mode === 'payable');
+  $('showCouriers').classList.toggle('active', mode === 'courier');
+  $('reportTypeWrap').classList.toggle('hidden', mode !== 'invoice');
+  renderRecords();
+}
+$('showInvoices').onclick = () => setArchiveMode('invoice');
+$('showExpenses').onclick = () => setArchiveMode('expense');
+$('showPayables').onclick = () => setArchiveMode('payable');
+$('showCouriers').onclick = () => setArchiveMode('courier');
+
+const inMonth = (x, m) => !m || x.date.slice(0, 7) === m;
+function getFilteredList() {
+  const q = $('search').value.toLowerCase();
+  const m = $('reportMonth').value;
+  const t = $('reportType').value;
+  const source = { invoice: invoices, expense: expenses, payable: payables, courier: courierPays }[archiveMode];
+  return source.filter(x => JSON.stringify(x).toLowerCase().includes(q) && inMonth(x, m) &&
+    (archiveMode !== 'invoice' || t === 'all' || x.type === t));
+}
+function renderRecords() {
+  const list = getFilteredList();
+  const m = $('reportMonth').value;
+  const sales = total(invoices.filter(x => inMonth(x, m)), 'subtotal') + total(courierPays.filter(x => inMonth(x, m)), 'amount');
+  const spent = total(expenses.filter(x => inMonth(x, m)), 'amount');
+  const owed = total(payables.filter(x => inMonth(x, m)), 'amount');
+  $('summaryCards').innerHTML = `<div class="report-cards">
+    <div class="report-card"><span>মোট বিক্রি (${m || 'সব'})</span><strong style="color:var(--blue)">${money(sales)}</strong></div>
+    <div class="report-card"><span>মোট খরচ (${m || 'সব'})</span><strong style="color:var(--red)">${money(spent)}</strong></div>
+    <div class="report-card"><span>নিট ব্যালেন্স (বিক্রি − খরচ)</span><strong style="color:var(--green)">${money(sales - spent)}</strong></div>
+    <div class="report-card"><span>মোট পাওনাদার</span><strong style="color:var(--amber)">${money(owed)}</strong></div>
+  </div>`;
+  if (!list.length) {
+    $('records').innerHTML = '<p class="small">কোনো রেকর্ড পাওয়া যায়নি।</p>';
+    return;
+  }
+  $('records').innerHTML = list.map((x, i) => {
+    let body;
+    if (archiveMode === 'invoice') body = `<div class="meta">${esc(x.date)} · ${esc(x.type)}</div>
+      <div>${esc(x.name || 'Direct Shop Sale')} ${x.phone ? '· ' + esc(x.phone) : ''}</div>
+      <b>${money(x.subtotal)}</b><div class="meta">অগ্রিম: ${money(x.advance)} · টোটাল: ${money(x.due)}</div>`;
+    else if (archiveMode === 'expense') body = `<div class="meta">${esc(x.date)} · ${esc(x.method)}</div>
+      <div>${esc(x.note)}</div><b>${money(x.amount)}</b>`;
+    else if (archiveMode === 'courier') body = `<div class="meta">${esc(x.date)} · ${esc(x.method)}</div>
+      <div>${esc(x.name)} ${x.invoice ? '· ইনভয়েস: ' + esc(x.invoice) : ''}</div><b>${money(x.amount)}</b>`;
+    else body = `<div class="meta">${esc(x.date)} · পাওনাদার</div>
+      <div><b>${esc(x.name)}</b> ${x.phone ? '· ' + esc(x.phone) : ''}</div>
+      <div class="meta">${esc(x.address)}</div><div class="meta">বিবরণ: ${esc(x.note)}</div><b>${money(x.amount)}</b>`;
+    return `<div class="record"><strong>${esc(x.id)}</strong>${body}
+      <div class="actions">
+        <button class="action" data-print="${i}" type="button">PDF / প্রিন্ট</button>
+        ${archiveMode === 'invoice' || archiveMode === 'payable' ? `<button class="action whatsapp" data-wa="${i}" type="button">WhatsApp</button>` : ''}
+        <button class="action danger" data-del="${i}" type="button">মুছুন</button>
+      </div></div>`;
+  }).join('');
+  document.querySelectorAll('[data-print]').forEach(b => b.onclick = () => {
+    const x = list[Number(b.dataset.print)];
+    if (archiveMode === 'invoice') printHtml(invoicePrintHtml(x));
+    else if (archiveMode === 'expense') printHtml(expensePrintHtml([x], 'খরচের রশিদ (' + x.date + ')'));
+    else if (archiveMode === 'courier') printHtml(courierMemo([x], 'কুরিয়ার পেমেন্ট মেমো'));
+    else printHtml(payablePrintHtml(x));
+  });
+  document.querySelectorAll('[data-wa]').forEach(b => b.onclick = () => {
+    const x = list[Number(b.dataset.wa)];
+    openWhatsApp(x.phone, archiveMode === 'invoice' ? invoiceWaText(x) : payableWaText(x));
+  });
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    const x = list[Number(b.dataset.del)];
+    askConfirm('এই রেকর্ডটি স্থায়ীভাবে মুছে ফেলতে চান?', () => {
+      if (archiveMode === 'invoice') invoices = invoices.filter(y => y.id !== x.id);
+      else if (archiveMode === 'expense') expenses = expenses.filter(y => y.id !== x.id);
+      else if (archiveMode === 'courier') courierPays = courierPays.filter(y => y.id !== x.id);
+      else payables = payables.filter(y => y.id !== x.id);
+      saveAll();
+      renderRecords();
+      renderDashboard();
+      showToast('রেকর্ড মুছে ফেলা হয়েছে');
+    });
+  });
+}
+
+/* বিক্রির রিপোর্ট, মেমো আকারে */
+function salesReportHtml(list, month, cp = []) {
+  const row = (label, l) => `<tr><th colspan="3" class="r">${label}</th><th class="r">${money(total(l, 'subtotal'))}</th><th class="r">${money(total(l, 'advance'))}</th><th class="r">${money(total(l, 'due'))}</th></tr>`;
+  const head = '<tr><th>মেমো / তারিখ</th><th>নাম</th><th>পণ্য</th><th class="r">মূল্য</th><th class="r">অগ্রিম</th><th class="r">টোটাল</th></tr>';
+  const section = (title, l) => !l.length ? '' : `<h3>${title} (${l.length}টি)</h3><table>${head}
+    ${l.map(x => `<tr><td>${esc(x.id)}<br>${esc(x.date)}</td><td>${esc(x.name || '—')}</td><td>${x.items.map(i => `${esc(i.name)} (${money(i.price)})`).join('<br>')}</td><td class="r">${money(x.subtotal)}</td><td class="r">${money(x.advance)}</td><td class="r">${money(x.due)}</td></tr>`).join('')}
+    ${row('উপ-মোট', l)}</table>`;
+  return `<div class="memo" style="font-size:11.5px">
+    <h1>RT TRADERS</h1>
+    <div class="tag">বিক্রয় রিপোর্ট মেমো · ${esc(month)}</div>
+    ${section('অর্ডার বিক্রি', list.filter(x => x.type !== 'Direct Shop Sale'))}
+    ${section('দোকান বিক্রি', list.filter(x => x.type === 'Direct Shop Sale'))}
+    ${cp.length ? '<h3>কুরিয়ার থেকে পাওয়া</h3>' + courierTable(cp) : ''}
+    <table>
+      <tr><th>সর্বমোট বিক্রি (কুরিয়ারসহ)</th><th class="r">${money(total(list, 'subtotal') + total(cp, 'amount'))}</th></tr>
+      <tr><th>সর্বমোট অগ্রিম</th><th class="r">${money(total(list, 'advance'))}</th></tr>
+      <tr><th>টোটাল</th><th class="r">${money(total(list, 'due'))}</th></tr>
+    </table>
+  </div>`;
+}
+$('printReportBtn').onclick = () => {
+  const list = getFilteredList();
+  const m = $('reportMonth').value || 'সব মাস';
+  const cp = archiveMode === 'invoice' && $('reportType').value === 'all' ? courierPays.filter(x => inMonth(x, $('reportMonth').value)) : [];
+  if (!list.length && !cp.length) return showToast('কোনো রেকর্ড পাওয়া যায়নি');
+  if (archiveMode === 'invoice') return printHtml(salesReportHtml(list, m, cp));
+  if (archiveMode === 'courier') return printHtml(courierMemo(list, 'কুরিয়ার রিপোর্ট · ' + m));
+  if (archiveMode === 'expense') return printHtml(expensePrintHtml(list, 'মাসিক খরচের রিপোর্ট (' + m + ')'));
+  printHtml(`<div class="print-sheet">
+    <div class="print-hero">
+      <div class="print-brand"><h1>RT TRADERS</h1><p>পাওনাদার রিপোর্ট (${esc(m)})</p></div>
+      <div class="print-doc-meta"><div class="print-badge">Payable Report</div><div class="print-doc-id">মোট: ${list.length} জন</div><div class="print-doc-date">তারিখ: ${today}</div></div>
+    </div>
+    <div class="print-body">
+      <table>
+        <thead><tr><th>তারিখ</th><th>নাম</th><th>মোবাইল</th><th>বিবরণ</th><th class="ta-right">টাকা</th></tr></thead>
+        <tbody>${list.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.name)}</td><td>${esc(x.phone || '—')}</td><td>${esc(x.note)}</td><td class="ta-right"><b>${money(x.amount)}</b></td></tr>`).join('')}</tbody>
+      </table>
+      <div class="print-sum"><div class="g"><span>মোট পাওনাদার</span><b>${money(total(list, 'amount'))}</b></div></div>
+    </div>
+    <div class="print-foot"><span><b>RT Traders</b> · Payable Summary</span><span>Offline Generated Report</span></div>
+  </div>`);
+};
+$('clearFilterBtn').onclick = () => {
+  $('reportMonth').value = currentMonth;
+  $('reportType').value = 'all';
+  $('search').value = '';
+  renderRecords();
+};
+$('search').oninput = renderRecords;
+$('reportMonth').onchange = renderRecords;
+$('reportType').onchange = renderRecords;
+
+/* ব্যাকআপ ও রিস্টোর */
+$('backupBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify({ invoices, expenses, payables, categories, products, courierPays }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'RT-Traders-Backup-' + today + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  showToast('ব্যাকআপ ডাউনলোড শুরু হয়েছে');
+};
+$('restoreBtn').onclick = () => $('restoreFile').click();
+$('restoreFile').onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!confirm('বর্তমান ডাটা ব্যাকআপের ডাটা দিয়ে বদলে যাবে। রিস্টোর করবেন?')) return;
+      invoices = Array.isArray(data.invoices) ? data.invoices : invoices;
+      expenses = Array.isArray(data.expenses) ? data.expenses : expenses;
+      payables = Array.isArray(data.payables) ? data.payables : payables;
+      categories = Array.isArray(data.categories) && data.categories.length ? data.categories : categories;
+      products = Array.isArray(data.products) ? data.products : products;
+      courierPays = Array.isArray(data.courierPays) ? data.courierPays : courierPays;
+      saveAll();
+      renderDashboard();
+      renderProducts();
+      renderRecords();
+      showToast('ব্যাকআপ সফলভাবে রিস্টোর হয়েছে');
+    } catch (err) {
+      showToast('ভুল ব্যাকআপ ফাইল');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+};
+
+renderCategories();
+renderDashboard();
+</script>
+</body>
+</html>

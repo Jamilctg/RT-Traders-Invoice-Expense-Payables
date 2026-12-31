@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">RT Traders</string>
+    <string name="logo_content_description">RT Traders লোগো</string>
+    <string name="app_subtitle">Invoice, Expense &amp; Payables · Offline</string>
+    <string name="theme_dark">ডার্ক</string>
+    <string name="theme_light">লাইট</string>
+    <string name="nav_dashboard">ড্যাশবোর্ড</string>
+    <string name="nav_products">প্রোডাক্ট</string>
+    <string name="nav_invoice">ইনভয়েস</string>
+    <string name="nav_expense">খরচ</string>
+    <string name="nav_payable">পাওনাদার</string>
+    <string name="nav_courier">কুরিয়ার</string>
+    <string name="nav_archive">সংরক্ষিত</string>
+    <string name="footer_text">অফলাইনে নিরাপদে ব্যবহৃত হয়</string>
+    <string name="confirm_title">নিশ্চিত করুন</string>
+    <string name="confirm_cancel">বাতিল</string>
+    <string name="confirm_delete">মুছে ফেলুন</string>
+</resources>
